@@ -4,89 +4,157 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maths Faciles - Terminale</title>
+<title>Maths Faciles</title>
 <style>
 body{margin:0;font-family:Arial;background:#f1f5fb;color:#172b4d}
 header{background:#123c78;color:white;text-align:center;padding:25px}
 main{max-width:850px;margin:auto;padding:18px}
-.card{background:white;padding:18px;margin:15px 0;border-radius:14px;box-shadow:0 3px 10px #0001}
+.card{background:white;padding:20px;margin:15px 0;border-radius:14px;box-shadow:0 3px 10px #0001}
 button{background:#1769d2;color:white;border:0;padding:13px;border-radius:9px;margin:5px;cursor:pointer}
-button:hover{background:#0b458e}
+button:focus{outline:3px solid #f5b942}
 .lesson{display:block;width:100%;text-align:left;margin:8px 0}
 #content{background:#edf4ff;padding:15px;border-radius:10px;margin-top:15px}
+video{width:100%;border-radius:10px}
+.hidden{display:none}
 </style>
 </head>
 <body>
 <header>
 <h1>📘 MATHS FACILES</h1>
-<p>Les cours vidéo de mathématiques de la 3ème à la Terminale</p>
+<p id="subtitle">Apprendre les mathématiques facilement</p>
 </header>
 <main>
 <section class="card">
-<h2>🎓 Terminale</h2>
-<p>Choisis ta série pour découvrir tes cours.</p>
+<h2 id="languageTitle">Choisis ta langue</h2>
+<button onclick="setLanguage('fr')">🇫🇷 Français</button>
+<button onclick="setLanguage('en')">🇬🇧 English</button>
+</section>
+
+<section class="card">
+<h2 id="classTitle">Choisis ta série</h2>
 <button onclick="showSeries('C')">Terminale C</button>
 <button onclick="showSeries('D')">Terminale D</button>
 <button onclick="showSeries('TI')">Terminale TI</button>
 </section>
+
 <section class="card">
-<h2 id="heading">📚 Programme vidéo</h2>
-<div id="lessons">Sélectionne une série.</div>
+<h2 id="programTitle">Cours vidéo</h2>
+<div id="lessons">Choisis une série.</div>
 <div id="content"></div>
 </section>
 </main>
-<script>
-const programs={
-C:[
-"Équations du second degré","Trigonométrie","Géométrie dans l'espace",
-"Fonctions","Probabilités","Suites numériques","Nombres complexes",
-"Limites et continuité","Logarithme népérien","Fonction exponentielle",
-"Calcul intégral","Dénombrement","Arithmétique","Coniques",
-"Transformations du plan","Suites récurrentes"
-],
-D:[
-"Limites et continuité","Dérivation et étude des fonctions",
-"Logarithme et exponentielle","Primitives et calcul intégral",
-"Suites numériques","Nombres complexes","Probabilités",
-"Équations différentielles","Dénombrement","Géométrie dans l'espace",
-"Barycentre","Statistiques à deux variables","Arithmétique",
-"Coniques","Transformations du plan"
-],
-TI:[
-"Équations du second degré","Trigonométrie","Géométrie dans l'espace",
-"Fonctions","Probabilités","Suites numériques","Nombres complexes",
-"Limites et continuité","Logarithme népérien","Fonction exponentielle",
-"Calcul intégral","Dénombrement","Arithmétique"
-]
-};
 
-function showSeries(series){
-document.getElementById("heading").textContent="Terminale "+series+" - Cours vidéo";
-const box=document.getElementById("lessons");
-box.innerHTML="";
-programs[series].forEach((lesson,i)=>{
-const btn=document.createElement("button");
-btn.className="lesson";
-btn.textContent="▶ Chapitre "+(i+1)+" : "+lesson;
-btn.onclick=()=>showLesson(series,i);
-box.appendChild(btn);
-});
-document.getElementById("content").textContent="Choisis un chapitre pour afficher son contenu.";
-}
-
-function showLesson(series,i){
-const name=programs[series][i];
-document.getElementById("content").innerHTML=
-"<h3>Chapitre "+(i+1)+" : "+name+"</h3>"+
-"<p>Bienvenue dans cette leçon de Terminale "+series+".</p>"+
-"<p>📹 Vidéo du cours : à intégrer</p>"+
-"<p>📖 Explications et exemples : à préparer.</p>"+
-"<p>✏️ Exercices corrigés : à préparer.</p>";
-}
-</script>
 <footer style="text-align:center;padding:20px">
 © 2026 Maths Faciles
 </footer>
+
+<script>
+let language="fr";
+let currentSeries="C";
+
+const translations={
+fr:{
+subtitle:"Apprendre les mathématiques facilement",
+languageTitle:"Choisis ta langue",
+classTitle:"Choisis ta série",
+programTitle:"Cours vidéo",
+choose:"Choisis un chapitre.",
+chapter:"Chapitre",
+lesson:"Bienvenue dans cette leçon.",
+video:"Vidéo du cours",
+explanation:"Explications et exemples",
+exercise:"Exercices corrigés",
+coming:"Vidéo à ajouter prochainement",
+series:"Terminale"
+},
+en:{
+subtitle:"Learn mathematics easily",
+languageTitle:"Choose your language",
+classTitle:"Choose your stream",
+programTitle:"Video lessons",
+choose:"Choose a chapter.",
+chapter:"Chapter",
+lesson:"Welcome to this lesson.",
+video:"Lesson video",
+explanation:"Explanations and examples",
+exercise:"Solved exercises",
+coming:"Video coming soon",
+series:"Grade 12"
+}
+};
+
+const programs={
+C:["Équations du second degré","Trigonométrie","Géométrie dans l'espace","Fonctions","Probabilités","Suites numériques","Nombres complexes","Limites et continuité","Logarithme népérien","Fonction exponentielle","Calcul intégral","Dénombrement","Arithmétique","Coniques"],
+D:["Limites et continuité","Dérivation et étude des fonctions","Logarithme et exponentielle","Primitives et calcul intégral","Suites numériques","Nombres complexes","Probabilités","Équations différentielles","Dénombrement","Géométrie dans l'espace","Barycentre","Statistiques","Arithmétique"],
+TI:["Équations du second degré","Trigonométrie","Géométrie dans l'espace","Fonctions","Probabilités","Suites numériques","Nombres complexes","Limites et continuité","Logarithme népérien","Fonction exponentielle","Calcul intégral","Dénombrement","Arithmétique"]
+};
+
+function setLanguage(lang){
+language=lang;
+document.documentElement.lang=lang;
+const t=translations[lang];
+document.getElementById("subtitle").textContent=t.subtitle;
+document.getElementById("languageTitle").textContent=t.languageTitle;
+document.getElementById("classTitle").textContent=t.classTitle;
+document.getElementById("programTitle").textContent=t.programTitle;
+showSeries(currentSeries);
+}
+
+function translateLesson(name){
+if(language==="fr")return name;
+const dict={
+"Équations du second degré":"Quadratic equations",
+"Trigonométrie":"Trigonometry",
+"Géométrie dans l'espace":"Solid geometry",
+"Fonctions":"Functions",
+"Probabilités":"Probability",
+"Suites numériques":"Sequences",
+"Nombres complexes":"Complex numbers",
+"Limites et continuité":"Limits and continuity",
+"Logarithme népérien":"Natural logarithm",
+"Fonction exponentielle":"Exponential function",
+"Calcul intégral":"Integral calculus",
+"Dénombrement":"Counting",
+"Arithmétique":"Number theory",
+"Coniques":"Conic sections",
+"Dérivation et étude des fonctions":"Differentiation and function analysis",
+"Logarithme et exponentielle":"Logarithmic and exponential functions",
+"Primitives et calcul intégral":"Antiderivatives and integration",
+"Équations différentielles":"Differential equations",
+"Barycentre":"Barycenter",
+"Statistiques":"Statistics"
+};
+return dict[name]||name;
+}
+
+function showSeries(series){
+currentSeries=series;
+const box=document.getElementById("lessons");
+box.innerHTML="";
+programs[series].forEach((name,i)=>{
+const btn=document.createElement("button");
+btn.className="lesson";
+btn.textContent="▶ "+translations[language].chapter+" "+(i+1)+" : "+translateLesson(name);
+btn.onclick=()=>showLesson(series,i);
+box.appendChild(btn);
+});
+document.getElementById("content").textContent=translations[language].choose;
+}
+
+function showLesson(series,i){
+const name=translateLesson(programs[series][i]);
+const t=translations[language];
+document.getElementById("content").innerHTML=
+"<h3>"+t.chapter+" "+(i+1)+" : "+name+"</h3>"+
+"<p>"+t.lesson+"</p>"+
+"<h4>📹 "+t.video+"</h4>"+
+"<p>"+t.coming+"</p>"+
+"<h4>📖 "+t.explanation+"</h4>"+
+"<p>"+name+"</p>"+
+"<h4>✏️ "+t.exercise+"</h4>"+
+"<p>Contenu pédagogique à préparer.</p>";
+}
+</script>
 </body>
   </html>
   
