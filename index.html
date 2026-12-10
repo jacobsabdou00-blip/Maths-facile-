@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123c78">
+  <title>Maths Faciles</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f1f5fb;
+      color: #172b4d;
+    }
+    header {
+      background: #123c78;
+      color: white;
+      text-align: center;
+      padding: 30px 15px;
+    }
+    header h1 { margin: 0; font-size: 30px; }
+    header p { margin-bottom: 0; }
+    main { max-width: 850px; margin: auto; padding: 20px; }
+    .welcome, .card {
+      background: white;
+      padding: 20px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+      box-shadow: 0 3px 12px #00000010;
+    }
+    h2 { color: #123c78; }
+    .levels {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+    }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 15px;
+      background: #1769d2;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover { background: #0d4fa8; }
+    #result {
+      margin-top: 15px;
+      padding: 15px;
+      background: #edf4ff;
+      border-radius: 10px;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #667085;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📘 Maths Faciles</h1>
+    <p>Comprendre les mathématiques devient facile !</p>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h2>Bienvenue sur Maths Faciles</h2>
+      <p>Apprends, révise et entraîne-toi en mathématiques de la 3ème à la Terminale.</p>
+    </section>
+
+    <section class="card">
+      <h2>Choisis ta classe</h2>
+      <div class="levels">
+        <button onclick="showClass('3ème')">3ème</button>
+        <button onclick="showClass('Seconde')">Seconde</button>
+        <button onclick="showClass('Première')">Première</button>
+        <button onclick="showClass('Terminale')">Terminale</button>
+      </div>
+      <div id="result">Sélectionne une classe pour commencer.</div>
+    </section>
+
+    <section class="card">
+      <h2>Nos objectifs</h2>
+      <p>📚 Des cours simples et détaillés.</p>
+      <p>✏️ Des exercices corrigés.</p>
+      <p>🎯 Des entraînements pour progresser.</p>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Maths Faciles - Tous droits réservés.
+  </footer>
+
+  <script>
+    function showClass(name) {
+      document.getElementById("result").innerHTML =
+        "<h3>Bienvenue en " + name + " !</h3>" +
+        "<p>Les cours et exercices de cette classe seront bientôt disponibles.</p>";
+    }
+  </script>
+</body>
+  </html>
+                                       
